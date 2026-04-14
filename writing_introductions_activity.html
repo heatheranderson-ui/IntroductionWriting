@@ -1,0 +1,901 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Writing Introductions for Informative Pieces</title>
+<link href="https://fonts.googleapis.com/css2?family=Francois+One&family=Open+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--navy:#0F426B;--yellow:#FFD54C;--coral:#F26648;--teal:#72CAC3;--ice:#E4EDF8;--white:#ffffff;--text:#1e2d3d;--purple:#7b5ea7}
+html,body{width:100%;height:100%;overflow:hidden;background:#0a2540;font-family:'Open Sans',sans-serif;color:var(--text)}
+.stage{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:var(--white);overflow:hidden;border-radius:12px;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.slide{display:none;width:100%;height:100%;position:absolute;top:0;left:0}
+.slide.active{display:flex;flex-direction:column}
+.slide-header{flex-shrink:0;background:var(--navy);padding:.5em 1.4em;display:flex;align-items:center;justify-content:space-between}
+.pill{font-family:'Francois One',sans-serif;font-size:.7em;letter-spacing:.06em;text-transform:uppercase;background:rgba(255,255,255,.15);color:#fff;padding:.25em .75em;border-radius:20px}
+.pill.yellow{background:var(--yellow);color:var(--navy)}
+.pill.coral{background:var(--coral);color:#fff}
+.pill.teal{background:var(--teal);color:var(--navy)}
+.pill.purple{background:var(--purple);color:#fff}
+.slide-body{flex:1;padding:.8em 1.5em .5em;overflow:hidden;display:flex;flex-direction:column;gap:.4em}
+.slide-footer{flex-shrink:0;display:flex;align-items:center;justify-content:space-between;padding:.4em 1.4em;border-top:2px solid var(--ice);background:#fafcff}
+.progress{font-family:'Francois One',sans-serif;font-size:.78em;color:#8aa0b8;letter-spacing:.04em}
+h2{font-family:'Francois One',sans-serif;color:var(--navy);font-size:1.35em;line-height:1.15}
+h3{font-family:'Francois One',sans-serif;color:var(--navy);font-size:.93em;line-height:1.2;margin-bottom:.1em}
+p{font-size:.88em;line-height:1.6;color:var(--text)}
+strong{color:var(--navy);font-weight:700}
+em{font-style:italic}
+.btn{font-family:'Francois One',sans-serif;font-size:.82em;letter-spacing:.03em;padding:.42em 1.1em;border-radius:50px;border:none;cursor:pointer;transition:transform .12s,box-shadow .12s,opacity .15s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 3px 10px rgba(0,0,0,.15)}
+.btn:active{transform:translateY(0)}
+.btn:disabled{opacity:.4;cursor:default;transform:none;box-shadow:none}
+.btn-primary{background:var(--navy);color:#fff}
+.btn-secondary{background:var(--ice);color:var(--navy)}
+.btn-teal{background:var(--teal);color:var(--navy);font-weight:700}
+.btn-yellow{background:var(--yellow);color:var(--navy);font-weight:700}
+.hl{background:var(--ice);border-left:4px solid var(--teal);border-radius:0 8px 8px 0;padding:.5em .9em;font-size:.85em;line-height:1.55}
+.hl.yellow{border-left-color:var(--yellow);background:#fffae8}
+.hl.coral{border-left-color:var(--coral);background:#fff1ee}
+.hl.navy{border-left-color:var(--navy);background:#eaf0f7}
+.hl.purple{border-left-color:var(--purple);background:#f5f0ff}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:.7em}
+.three-col{display:grid;grid-template-columns:1fr 1fr 1fr;gap:.6em}
+.title-bg{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:1.5em 4em;text-align:center;gap:.9em;background:var(--navy)}
+.mc-list{display:flex;flex-direction:column;gap:.38em}
+.mc-opt{display:flex;align-items:flex-start;gap:.65em;border:2px solid var(--ice);border-radius:10px;padding:.5em .8em;cursor:pointer;background:#fff;font-size:.87em;line-height:1.5;transition:border-color .15s,background .15s}
+.mc-opt:hover{border-color:var(--teal);background:#f0fbfa}
+.mc-opt.correct{border-color:var(--teal);background:#e6f7f6}
+.mc-opt.incorrect{border-color:var(--coral);background:#fff1ee}
+.mc-bubble{width:22px;height:22px;min-width:22px;border-radius:50%;background:var(--navy);color:#fff;font-family:'Francois One',sans-serif;font-size:.78em;display:flex;align-items:center;justify-content:center;margin-top:.05em}
+.mc-opt.correct .mc-bubble{background:var(--teal);color:var(--navy)}
+.mc-opt.incorrect .mc-bubble{background:var(--coral)}
+.modal-backdrop{display:none;position:fixed;inset:0;background:rgba(10,37,64,.65);z-index:9000;align-items:center;justify-content:center}
+.modal-backdrop.show{display:flex;animation:fadeIn .2s}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.modal-box{background:#fff;border-radius:16px;padding:1.6em 1.8em;max-width:460px;width:90%;box-shadow:0 16px 48px rgba(0,0,0,.25);text-align:center;animation:popIn .2s}
+@keyframes popIn{from{transform:scale(.88);opacity:0}to{transform:scale(1);opacity:1}}
+.modal-icon{font-size:2em;margin-bottom:.35em}
+.modal-title{font-family:'Francois One',sans-serif;font-size:1.1em;color:var(--navy);margin-bottom:.45em}
+.modal-msg{font-size:.88em;line-height:1.6;color:#2a3a4a;margin-bottom:1em}
+.modal-btn{font-family:'Francois One',sans-serif;padding:.45em 1.5em;border-radius:50px;border:none;cursor:pointer;font-size:.88em;background:var(--teal);color:var(--navy)}
+.flip-card{cursor:pointer}
+.flip-inner{position:relative;width:100%;height:100%}
+.flip-front,.flip-back{position:absolute;width:100%;height:100%;border-radius:10px;display:flex;align-items:center;justify-content:center;text-align:center;padding:.6em;line-height:1.5;transition:opacity .35s,visibility .35s}
+.flip-front{background:var(--navy);color:var(--yellow);font-family:'Francois One',sans-serif;font-size:.74em}
+.flip-back{background:var(--ice);color:var(--navy);opacity:0;visibility:hidden;font-size:.74em;flex-direction:column;gap:.2em}
+.flip-card.flipped .flip-front{opacity:0;visibility:hidden}
+.flip-card.flipped .flip-back{opacity:1;visibility:visible}
+.confetti-wrap{position:fixed;inset:0;pointer-events:none;z-index:9999}
+.confetti-piece{position:absolute;animation:cfFall linear forwards}
+@keyframes cfFall{to{transform:translateY(100vh) rotate(720deg);opacity:0}}
+.excerpt-box{background:#fafcff;border:1.5px solid #c5d5e8;border-radius:10px;padding:.6em .85em;font-size:.84em;line-height:1.75;font-style:italic}
+.label-tag{font-family:'Francois One',sans-serif;font-size:.68em;padding:.2em .55em;border-radius:20px;white-space:nowrap}
+.strategy-card{border-radius:10px;padding:.6em .75em;display:flex;flex-direction:column;gap:.2em}
+.intro-parts-row{display:flex;align-items:center;gap:.5em;padding:.42em .65em;border-radius:8px;border:1.5px solid var(--ice);background:#fff}
+.parts-num{font-family:'Francois One',sans-serif;width:24px;height:24px;min-width:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:.8em}
+.sort-item{display:flex;align-items:flex-start;gap:.6em;padding:.42em .7em;border-radius:8px;background:#fff;border:2px solid var(--ice);font-size:.83em;line-height:1.45;cursor:pointer;transition:border-color .15s,background .15s;user-select:none}
+.sort-item:hover{border-color:var(--teal);background:#f0fbfa}
+.sort-item.correct-item{border-color:var(--teal);background:#e6f7f6;cursor:default}
+.sort-item.wrong-item{border-color:var(--coral);background:#fff1ee;animation:shake .3s}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.match-item{padding:.4em .65em;border-radius:8px;background:#fff;border:2px solid var(--ice);font-size:.81em;line-height:1.45;cursor:pointer;transition:border-color .15s,background .15s;user-select:none}
+.match-item:hover{border-color:var(--teal);background:#f0fbfa}
+.match-item.selected{border-color:var(--navy);background:#eaf0f7;font-weight:700}
+.match-item.matched{border-color:var(--teal);background:#e6f7f6;cursor:default}
+.match-item.wrong{border-color:var(--coral);background:#fff1ee;animation:shake .3s}
+</style>
+</head>
+<body>
+
+<div class="modal-backdrop" id="modal">
+  <div class="modal-box">
+    <div class="modal-icon" id="modal-icon"></div>
+    <div class="modal-title" id="modal-title"></div>
+    <div class="modal-msg" id="modal-msg"></div>
+    <button class="modal-btn" onclick="closeModal()">Got It!</button>
+  </div>
+</div>
+<div class="confetti-wrap" id="confetti-wrap"></div>
+
+<div class="stage" id="stage">
+
+<!-- SLIDE 0: TITLE -->
+<div class="slide active" id="slide-0">
+  <div class="title-bg">
+    <div style="background:var(--yellow);border-radius:12px;padding:.28em .85em;font-family:'Francois One',sans-serif;font-size:.75em;color:var(--navy);letter-spacing:.06em;text-transform:uppercase;">Informative Writing Craft</div>
+    <h1 style="font-family:'Francois One',sans-serif;color:#fff;font-size:2.2em;text-shadow:0 2px 8px rgba(0,0,0,.2);max-width:700px;line-height:1.1;">Writing Introductions</h1>
+    <p style="color:rgba(255,255,255,.85);font-size:.92em;max-width:580px;">The opening of an informative piece does more than introduce a topic -- it earns the reader's attention. This module examines six real strategies used by professional writers, drawn from the articles in this unit.</p>
+    <div style="display:flex;flex-direction:column;gap:.35em;background:rgba(255,255,255,.12);border-radius:10px;padding:.7em 1.1em;max-width:580px;width:100%;text-align:left;">
+      <div style="display:flex;align-items:center;gap:.6em;"><span style="width:8px;height:8px;min-width:8px;border-radius:50%;background:var(--yellow);display:inline-block;"></span><span style="color:#fff;font-size:.88em;">What every strong introduction must do</span></div>
+      <div style="display:flex;align-items:center;gap:.6em;"><span style="width:8px;height:8px;min-width:8px;border-radius:50%;background:var(--coral);display:inline-block;"></span><span style="color:#fff;font-size:.88em;">Six opening strategies -- with real examples from the unit</span></div>
+      <div style="display:flex;align-items:center;gap:.6em;"><span style="width:8px;height:8px;min-width:8px;border-radius:50%;background:var(--teal);display:inline-block;"></span><span style="color:#fff;font-size:.88em;">The three parts of an introduction and how they work together</span></div>
+      <div style="display:flex;align-items:center;gap:.6em;"><span style="width:8px;height:8px;min-width:8px;border-radius:50%;background:#fff;display:inline-block;"></span><span style="color:#fff;font-size:.88em;">Check-ins: identify strategies, matching, multiple choice, annotation</span></div>
+    </div>
+    <button class="btn btn-yellow" onclick="goTo(1)" style="padding:.5em 2em;font-size:.92em;">Begin &#8594;</button>
+  </div>
+  <div class="slide-footer"><span class="progress">Slide 1 of 22</span><span></span></div>
+</div>
+
+<!-- SLIDE 1: WHAT AN INTRO MUST DO -->
+<div class="slide" id="slide-1">
+  <div class="slide-header"><span class="pill">What Every Introduction Must Do</span></div>
+  <div class="slide-body">
+    <h2>The Introduction Has Three Jobs</h2>
+    <p style="font-size:.86em;">Before looking at strategies, it helps to understand what every informative introduction must accomplish, regardless of the approach the writer chooses.</p>
+    <div style="display:flex;flex-direction:column;gap:.4em;flex:1;justify-content:center;">
+      <div class="intro-parts-row">
+        <div class="parts-num" style="background:var(--yellow);color:var(--navy);">1</div>
+        <div>
+          <strong style="font-size:.86em;">Hook the reader.</strong>
+          <span style="font-size:.84em;"> Give the reader a reason to keep reading. The hook is not a warm-up or a preamble -- it is the first thing the reader encounters, and it must earn their attention immediately. A strong hook creates curiosity, emotion, or a sense of something surprising or significant.</span>
+        </div>
+      </div>
+      <div class="intro-parts-row">
+        <div class="parts-num" style="background:var(--coral);">2</div>
+        <div>
+          <strong style="font-size:.86em;">Orient the reader.</strong>
+          <span style="font-size:.84em;"> Provide enough context for the reader to understand where they are and what territory the piece covers. Orientation answers the implicit question: "What is this about, and why should I care?" It should not summarize the entire piece -- just establish the ground.</span>
+        </div>
+      </div>
+      <div class="intro-parts-row">
+        <div class="parts-num" style="background:var(--teal);color:var(--navy);">3</div>
+        <div>
+          <strong style="font-size:.86em;">Establish the focus (the pivot).</strong>
+          <span style="font-size:.84em;"> Signal the specific topic, question, or direction the piece will pursue. In informative writing, this is sometimes called a thesis or controlling idea -- but it does not need to be a single sentence. It is the moment when the introduction narrows from the hook to the topic.</span>
+        </div>
+      </div>
+    </div>
+    <div class="hl navy" style="font-size:.84em;">Not every introduction addresses all three in that order -- and not every introduction gives equal time to each. But by the time the reader finishes the introduction, they should know why they are reading and what to expect.</div>
+  </div>
+  <div class="slide-footer">
+    <button class="btn btn-secondary" onclick="goTo(0)">&#8592; Back</button>
+    <span class="progress">Slide 2 of 22</span>
+    <button class="btn btn-primary" onclick="goTo(2)">Next &#8594;</button>
+  </div>
+</div>
+
+<!-- SLIDE 2: STRATEGY 1 -- ANECDOTE LEAD -->
+<div class="slide" id="slide-2">
+  <div class="slide-header"><span class="pill teal">Strategy 1 -- Anecdote Lead</span></div>
+  <div class="slide-body">
+    <h2>Open with a Specific Person in a Specific Moment</h2>
+    <p style="font-size:.86em;">An anecdote lead opens with one real person's experience. It works by earning the reader's empathy before presenting the larger topic. The person becomes a window into the issue.</p>
+    <div class="two-col" style="flex:1;align-items:stretch;">
+      <div style="display:flex;flex-direction:column;gap:.38em;">
+        <div class="excerpt-box">
+          <p style="font-size:.83em;">A few years ago, teenager Mia Heller came across an article in her local newspaper about ongoing water quality issues in her neighborhood in Warrenton, Virginia. Tests had revealed that the water available for daily consumption was highly contaminated with PFAS and microplastic pollution. The article further reported that government agencies would not be providing any funds for filtering the water.</p>
+          <p style="font-size:.83em;margin-top:.35em;">"It was up to people to provide their own filtration," says Heller.</p>
+          <div style="margin-top:.4em;"><span class="label-tag" style="background:#e6f7f6;color:var(--navy);">Waseem, Smithsonian Magazine, March 2026</span></div>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:.4em;">
+        <div class="hl" style="font-size:.83em;"><strong>Why it works:</strong> The reader meets Mia before they meet microplastics. By the time the article widens to the global scope of the problem, the reader is already invested in its human dimension. The anecdote anchors abstract data in a real person's life.</div>
+        <div class="hl yellow" style="font-size:.83em;"><strong>The pivot:</strong> After the anecdote, the writer transitions to the broader issue -- "Microplastics pose a growing global concern..." This sentence is the pivot. It moves from Mia's specific situation to the scale of the problem the article will examine.</div>
+        <div class="hl coral" style="font-size:.83em;"><strong>The risk:</strong> The anecdote must be representative. If the specific person's experience is unusual rather than typical, opening with them can mislead the reader about the scope of the topic. The anecdote works because Mia's town is not exceptional -- the problem is widespread.</div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-footer">
+    <button class="btn btn-secondary" onclick="goTo(1)">&#8592; Back</button>
+    <span class="progress">Slide 3 of 22</span>
+    <button class="btn btn-primary" onclick="goTo(3)">Next &#8594;</button>
+  </div>
+</div>
+
+<!-- SLIDE 3: STRATEGY 2 -- SCENE/SENSORY LEAD -->
+<div class="slide" id="slide-3">
+  <div class="slide-header"><span class="pill teal">Strategy 2 -- Scene Lead</span></div>
+  <div class="slide-body">
+    <h2>Drop the Reader Into a Moment They Can Experience</h2>
+    <p style="font-size:.86em;">A scene lead uses sensory detail -- sound, sight, or action -- to put the reader inside an experience before naming the topic. It earns attention by making the reader feel present.</p>
+    <div class="two-col" style="flex:1;align-items:stretch;">
+      <div style="display:flex;flex-direction:column;gap:.38em;">
+        <div class="excerpt-box">
+          <p style="font-size:.83em;">The sounds of a basketball game don't just include the smack of a bouncing ball, players' shouts and the cheers of a crowd. They also feature lots of squeaking sneakers. Shoes make these sharp sounds as players abruptly stop or turn. Now, physicists understand why.</p>
+          <div style="margin-top:.4em;"><span class="label-tag" style="background:#e6f7f6;color:var(--navy);">Conover, Science News Explores, March 2026</span></div>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:.4em;">
+        <div class="hl" style="font-size:.83em;"><strong>Why it works:</strong> The opening sentence names sounds the reader has almost certainly heard. It is immediate and experiential. The reader does not have to be told the topic is interesting -- the details make it feel interesting before the topic is even named.</div>
+        <div class="hl yellow" style="font-size:.83em;"><strong>The pivot:</strong> "Now, physicists understand why." Four words. This is one of the most efficient pivots in the unit. It closes the scene and launches the explanation. The reader wants to know what the physicists found -- which is exactly what the article delivers.</div>
+        <div class="hl navy" style="font-size:.83em;"><strong>Notice the structure:</strong> The scene is familiar (basketball sounds), then it narrows (squeaking specifically), then the pivot creates a question in the reader's mind (why?). That three-part move -- familiar, specific, question -- is the underlying structure of many strong scene leads.</div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-footer">
+    <button class="btn btn-secondary" onclick="goTo(2)">&#8592; Back</button>
+    <span class="progress">Slide 4 of 22</span>
+    <button class="btn btn-primary" onclick="goTo(4)">Next &#8594;</button>
+  </div>
+</div>
+
+<!-- SLIDE 4: STRATEGY 3 -- DIRECT ADDRESS / QUESTION LEAD -->
+<div class="slide" id="slide-4">
+  <div class="slide-header"><span class="pill teal">Strategy 3 -- Direct Address Lead</span></div>
+  <div class="slide-body">
+    <h2>Speak Directly to the Reader -- or Open with a Question</h2>
+    <p style="font-size:.86em;">A direct address lead uses the second person ("you") or a rhetorical question to pull the reader in personally. It works by making the reader feel the topic is about them -- not just about other people.</p>
+    <div class="two-col" style="flex:1;align-items:stretch;">
+      <div style="display:flex;flex-direction:column;gap:.38em;">
+        <div class="excerpt-box">
+          <p style="font-size:.83em;">Who's your favorite brain rot? Maybe it's Tralalero Tralala, a shark wearing three sneakers. Or Tung Tung Tung Sahur, a log holding a baseball bat. These ridiculous AI-generated characters show up in memes, videos, Roblox games and more.</p>
+          <p style="font-size:.83em;margin-top:.35em;">Brain rot also refers to any mindless or compulsive online habit, such as zombie scrolling. But could any of this stuff actually <em>rot</em> your brain?</p>
+          <p style="font-size:.83em;margin-top:.35em;">Yes -- but it's complicated.</p>
+          <div style="margin-top:.4em;"><span class="label-tag" style="background:#e6f7f6;color:var(--navy);">Hulick, Science News Explores, March 2026</span></div>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:.4em;">
+        <div class="hl" style="font-size:.83em;"><strong>Why it works:</strong> "Who's your favorite brain rot?" assumes the reader already has one -- which most of the target audience does. The question is designed to make the reader think of a specific example before the article defines the term. This draws them in before any explanation begins.</div>
+        <div class="hl yellow" style="font-size:.83em;"><strong>The pivot:</strong> "Could any of this stuff actually <em>rot</em> your brain? Yes -- but it's complicated." The writer poses the central question, then immediately answers it -- partially. "It's complicated" is a deliberate signal: this article will not give a simple answer. That invites the reader to keep reading.</div>
+        <div class="hl coral" style="font-size:.83em;"><strong>When to use this strategy:</strong> Direct address works best when the topic is something the reader has personally experienced or is likely to care about directly. It loses power when the writer uses "you" to address a topic the reader has no stake in.</div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-footer">
+    <button class="btn btn-secondary" onclick="goTo(3)">&#8592; Back</button>
+    <span class="progress">Slide 5 of 22</span>
+    <button class="btn btn-primary" onclick="goTo(5)">Next &#8594;</button>
+  </div>
+</div>
+
+<!-- SLIDE 5: STRATEGY 4 -- NARRATIVE / CHARACTER LEAD -->
+<div class="slide" id="slide-5">
+  <div class="slide-header"><span class="pill teal">Strategy 4 -- Narrative Lead</span></div>
+  <div class="slide-body">
+    <h2>Begin with a Character and a Moment of Discovery</h2>
+    <p style="font-size:.86em;">A narrative lead opens like a story -- with a character, a scene, and a feeling of unfolding action. Unlike an anecdote lead (which focuses on a person's situation), the narrative lead focuses on the tension, emotion, or transformation in a moment.</p>
+    <div class="two-col" style="flex:1;align-items:stretch;">
+      <div style="display:flex;flex-direction:column;gap:.38em;">
+        <div class="excerpt-box">
+          <p style="font-size:.83em;">You never forget your first glimpse of a Cascade red fox.</p>
+          <p style="font-size:.83em;margin-top:.35em;">For the wildlife photographer Gretchen Kay Stuart, it happened in 2020, while she was driving up the slope of Washington State's Mount Rainier. As soon as she spotted the bundle of fur on a snowbank, she says, "I knew she wasn't a normal fox." The animal's coat was pale, tawny and extraordinarily bushy. "She looked so different and so beautiful. I instantly fell in love, and I photographed her. But I was like, 'What is this fox?'"</p>
+          <div style="margin-top:.4em;"><span class="label-tag" style="background:#e6f7f6;color:var(--navy);">Gritz, Smithsonian Magazine, March 2026</span></div>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:.4em;">
+        <div class="hl" style="font-size:.83em;"><strong>The opening line:</strong> "You never forget your first glimpse of a Cascade red fox" uses second person -- but its real function is to create intimacy and anticipation. It signals: this is the kind of story where a single encounter changes everything. Then it immediately delivers Stuart's encounter.</div>
+        <div class="hl yellow" style="font-size:.83em;"><strong>Why it works:</strong> Stuart's exact words ("I knew she wasn't a normal fox," "What is this fox?") give the reader her voice and her curiosity. By the time the article explains what a Cascade red fox actually is, the reader is already asking the same question Stuart asked. The reader and the subject share a question.</div>
+        <div class="hl navy" style="font-size:.83em;"><strong>The pivot (later in the article):</strong> The narrative lead does not pivot immediately -- it extends into a profile of Stuart. The factual orientation about the species comes a few paragraphs in. This is a feature of the narrative lead: it can sustain the story mode longer before pivoting.</div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-footer">
+    <button class="btn btn-secondary" onclick="goTo(4)">&#8592; Back</button>
+    <span class="progress">Slide 6 of 22</span>
+    <button class="btn btn-primary" onclick="goTo(6)">Next &#8594;</button>
+  </div>
+</div>
+
+<!-- SLIDE 6: STRATEGY 5 -- HISTORICAL / ORIGIN LEAD -->
+<div class="slide" id="slide-6">
+  <div class="slide-header"><span class="pill teal">Strategy 5 -- Historical Lead</span></div>
+  <div class="slide-body">
+    <h2>Begin at the Origin of an Idea, Object, or Discovery</h2>
+    <p style="font-size:.86em;">A historical lead opens with the moment something began -- the origin story of an invention, a phenomenon, or an idea. It works by making the familiar feel surprising: the reader discovers the unexpected roots of something they already know.</p>
+    <div class="two-col" style="flex:1;align-items:stretch;">
+      <div style="display:flex;flex-direction:column;gap:.38em;">
+        <div class="excerpt-box">
+          <p style="font-size:.83em;">"Pokemon" creator Satoshi Tajiri was inspired by bugs. Born in Tokyo in 1965, Tajiri was a keen insect catcher and collector. The game designer thought of the idea of collecting Pokemon -- "pocket monsters" -- in 1990, the year after Nintendo released its Game Boy portable console, which could be linked in pairs via cable.</p>
+          <p style="font-size:.83em;margin-top:.35em;">"When he saw the link cable between Game Boys for the first time, he pictured bugs crawling across it, from one Game Boy to the next," says David E. Dunning, a curator at the Smithsonian's National Museum of American History.</p>
+          <div style="margin-top:.4em;"><span class="label-tag" style="background:#e6f7f6;color:var(--navy);">Wakeman, Smithsonian Magazine, February 2026</span></div>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:.4em;">
+        <div class="hl" style="font-size:.83em;"><strong>Why it works:</strong> Almost every reader of this article already knows Pokemon. By going back to a moment in 1990 and a man catching bugs in Tokyo, the writer shows the reader something they did not know about something they thought they already knew. Surprise in familiar territory is inherently engaging.</div>
+        <div class="hl yellow" style="font-size:.83em;"><strong>The expert quote as a hook:</strong> The Dunning quote -- bugs crawling across a cable -- is used in the introduction, not saved for later. Strong evidence placed early signals to the reader that this article has done serious research and has access to original sources.</div>
+        <div class="hl coral" style="font-size:.83em;"><strong>When to use this strategy:</strong> The historical lead works best when the origin of something is genuinely surprising or reveals something that reframes how the reader understands the present. If the origin is unremarkable, the lead will fall flat.</div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-footer">
+    <button class="btn btn-secondary" onclick="goTo(5)">&#8592; Back</button>
+    <span class="progress">Slide 7 of 22</span>
+    <button class="btn btn-primary" onclick="goTo(7)">Next &#8594;</button>
+  </div>
+</div>
+
+<!-- SLIDE 7: STRATEGY 6 -- PROBLEM/STAKES LEAD -->
+<div class="slide" id="slide-7">
+  <div class="slide-header"><span class="pill teal">Strategy 6 -- Stakes Lead</span></div>
+  <div class="slide-body">
+    <h2>Open by Establishing the Problem and What Is at Stake</h2>
+    <p style="font-size:.86em;">A stakes lead opens by framing what is at risk or what could change. It draws the reader in by establishing that something important is happening -- and that understanding it matters.</p>
+    <div class="two-col" style="flex:1;align-items:stretch;">
+      <div style="display:flex;flex-direction:column;gap:.38em;">
+        <div class="excerpt-box">
+          <p style="font-size:.83em;">Advanced air mobility could revolutionise how we transport people and goods. The technology for new aerial vehicles, focused on sustainability and automation, is developing fast -- but to make them a reality, we need to understand how they can integrate into today's world. In Canada, Professor Jean-Marc Frayret, of the Polytechnique Montreal, and his colleagues at the SDG Institute of Advanced Air Mobility are using advanced "digital twin" simulations and other industrial engineering techniques to research how technologies such as drones, flying taxis and vertiports could move from science fiction to reality.</p>
+          <div style="margin-top:.4em;"><span class="label-tag" style="background:#e6f7f6;color:var(--navy);">Futurum Careers, February 2026</span></div>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:.4em;">
+        <div class="hl" style="font-size:.83em;"><strong>Why it works:</strong> The lead names what is at stake ("revolutionise how we transport people and goods"), acknowledges the barrier ("we need to understand how they can integrate"), and immediately introduces the researchers addressing that barrier. It orients the reader to the topic, the challenge, and the key figure in one paragraph.</div>
+        <div class="hl yellow" style="font-size:.83em;"><strong>The stakes lead in informational contexts:</strong> This strategy is common in STEM writing, journalism about emerging technology, and policy pieces -- anywhere the writer needs to quickly establish why something matters to the reader's world, not just to specialists in the field.</div>
+        <div class="hl coral" style="font-size:.83em;"><strong>The risk:</strong> A stakes lead that makes grandiose promises and does not deliver can feel like hype. Notice that this lead immediately backs up its opening with a specific researcher and a specific project. The broad claim is immediately grounded. Without that, the opening would feel vague.</div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-footer">
+    <button class="btn btn-secondary" onclick="goTo(6)">&#8592; Back</button>
+    <span class="progress">Slide 8 of 22</span>
+    <button class="btn btn-primary" onclick="goTo(8)">Next &#8594;</button>
+  </div>
+</div>
+
+<!-- SLIDE 8: CHECK-IN 1 MATCHING -->
+<div class="slide" id="slide-8">
+  <div class="slide-header"><span class="pill yellow">Check-In #1 -- Matching</span></div>
+  <div class="slide-body" style="gap:.35em;">
+    <h2>Match the Strategy to the Opening</h2>
+    <p style="font-size:.84em;">Click an opening on the left, then click its strategy on the right.</p>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:.5em;flex:1;align-items:center;">
+      <div style="display:flex;flex-direction:column;gap:.32em;">
+        <div class="match-item" id="lm1" onclick="matchClick('left','m1')">"The sounds of a basketball game don't just include the smack of a bouncing ball..." -- Sneakers article</div>
+        <div class="match-item" id="lm2" onclick="matchClick('left','m2')">"A few years ago, teenager Mia Heller came across an article in her local newspaper..." -- Microplastics article</div>
+        <div class="match-item" id="lm3" onclick="matchClick('left','m3')">"You never forget your first glimpse of a Cascade red fox." -- Fox article</div>
+        <div class="match-item" id="lm4" onclick="matchClick('left','m4')">"Who's your favorite brain rot? Maybe it's Tralalero Tralala..." -- Brain Rot article</div>
+        <div class="match-item" id="lm5" onclick="matchClick('left','m5')">"'Pokemon' creator Satoshi Tajiri was inspired by bugs. Born in Tokyo in 1965..." -- Pokemon article</div>
+        <div class="match-item" id="lm6" onclick="matchClick('left','m6')">"Advanced air mobility could revolutionise how we transport people and goods..." -- AAM article</div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:.32em;">
+        <div class="match-item" id="rm2" onclick="matchClick('right','m2')">Anecdote Lead -- opens with one person's specific situation to introduce a larger issue</div>
+        <div class="match-item" id="rm6" onclick="matchClick('right','m6')">Stakes Lead -- frames what is at risk and why the topic matters before introducing the subject</div>
+        <div class="match-item" id="rm4" onclick="matchClick('right','m4')">Direct Address Lead -- speaks to the reader directly, often through a question</div>
+        <div class="match-item" id="rm1" onclick="matchClick('right','m1')">Scene Lead -- uses sensory detail to put the reader inside a familiar experience</div>
+        <div class="match-item" id="rm5" onclick="matchClick('right','m5')">Historical Lead -- begins at the origin of something to reveal surprising roots</div>
+        <div class="match-item" id="rm3" onclick="matchClick('right','m3')">Narrative Lead -- opens like a story with a character, a moment of discovery, and emotion</div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-footer">
+    <button class="btn btn-secondary" onclick="goTo(7)">&#8592; Back</button>
+    <span class="progress">Slide 9 of 22</span>
+    <button class="btn btn-primary" id="match-next" onclick="goTo(9)" disabled>Next &#8594;</button>
+  </div>
+</div>
+
+<!-- SLIDE 9: THE THREE PARTS OF AN INTRODUCTION -->
+<div class="slide" id="slide-9">
+  <div class="slide-header"><span class="pill coral">Anatomy of an Introduction</span></div>
+  <div class="slide-body">
+    <h2>Hook, Bridge, and Controlling Idea</h2>
+    <p style="font-size:.86em;">Every strong introduction -- regardless of which strategy opens it -- has three functional parts. They do not have to be three separate sentences or paragraphs, but all three are present.</p>
+    <div class="three-col" style="flex:1;align-items:stretch;">
+      <div style="background:var(--ice);border-radius:10px;padding:.65em .8em;border-top:4px solid var(--yellow);">
+        <div style="font-family:'Francois One',sans-serif;font-size:1.4em;text-align:center;margin-bottom:.2em;">&#127922;</div>
+        <h3 style="text-align:center;font-size:.84em;margin-bottom:.25em;">The Hook</h3>
+        <p style="font-size:.78em;line-height:1.55;">The opening move that earns the reader's attention. Can be an anecdote, a scene, a question, a surprising fact, a striking image, or a character in a moment. The hook asks the reader to lean in.</p>
+        <p style="font-size:.74em;color:#8aa0b8;margin-top:.3em;font-style:italic;">"Who's your favorite brain rot?"</p>
+      </div>
+      <div style="background:#fffae8;border-radius:10px;padding:.65em .8em;border-top:4px solid var(--coral);">
+        <div style="font-family:'Francois One',sans-serif;font-size:1.4em;text-align:center;margin-bottom:.2em;">&#128279;</div>
+        <h3 style="text-align:center;font-size:.84em;margin-bottom:.25em;">The Bridge</h3>
+        <p style="font-size:.78em;line-height:1.55;">The connecting tissue between the hook and the topic. The bridge widens the lens from the specific to the general, or narrows from a broad observation to the specific focus. It answers: "Why does this hook matter for this topic?"</p>
+        <p style="font-size:.74em;color:#8aa0b8;margin-top:.3em;font-style:italic;">"Brain rot also refers to any mindless or compulsive online habit... But could any of this stuff actually rot your brain?"</p>
+      </div>
+      <div style="background:#e6f7f6;border-radius:10px;padding:.65em .8em;border-top:4px solid var(--teal);">
+        <div style="font-family:'Francois One',sans-serif;font-size:1.4em;text-align:center;margin-bottom:.2em;">&#127919;</div>
+        <h3 style="text-align:center;font-size:.84em;margin-bottom:.25em;">The Controlling Idea</h3>
+        <p style="font-size:.78em;line-height:1.55;">The statement that tells the reader exactly what the piece will explore or explain. It may be a thesis, a question that drives the article, or a summary of what the reader will learn. In informative writing, this is the "here is what we are going to find out together" moment.</p>
+        <p style="font-size:.74em;color:#8aa0b8;margin-top:.3em;font-style:italic;">"Yes -- but it's complicated."</p>
+      </div>
+    </div>
+    <div class="hl" style="font-size:.84em;">The hook and the controlling idea should be connected -- the reader should feel the controlling idea growing naturally out of the hook, not landing from nowhere. The bridge makes that connection explicit.</div>
+  </div>
+  <div class="slide-footer">
+    <button class="btn btn-secondary" onclick="goTo(8)">&#8592; Back</button>
+    <span class="progress">Slide 10 of 22</span>
+    <button class="btn btn-primary" onclick="goTo(10)">Next &#8594;</button>
+  </div>
+</div>
+
+<!-- SLIDE 10: ANATOMY IN ACTION -- MICROPLASTICS -->
+<div class="slide" id="slide-10">
+  <div class="slide-header"><span class="pill coral">Anatomy of an Introduction</span></div>
+  <div class="slide-body">
+    <h2>Anatomy in Action: The Microplastics Introduction</h2>
+    <p style="font-size:.84em;">See how the three parts work together in the Waseem article. Each section of the introduction does a distinct job.</p>
+    <div class="excerpt-box" style="flex:1;display:flex;flex-direction:column;gap:.5em;">
+      <p style="font-size:.83em;line-height:1.9;">
+        <span style="background:var(--yellow);border-radius:3px;padding:0 3px;"><strong>Hook:</strong> A few years ago, teenager Mia Heller came across an article in her local newspaper about ongoing water quality issues in her neighborhood in Warrenton, Virginia. Tests had revealed that the water available for daily consumption was highly contaminated with PFAS and microplastic pollution. The article further reported that government agencies would not be providing any funds for filtering the water. "It was up to people to provide their own filtration," says Heller.</span>
+        <span style="display:inline"> </span>
+        <span style="background:#ffd0c0;border-radius:3px;padding:0 3px;"><strong>Bridge:</strong> Not long after the article came out, Heller's parents invested in an advanced water filtration system at her home. The system, however, required constant upkeep. Seeing her mother replace the water filter membranes time and again, Heller set out to find a better solution.</span>
+        <span style="display:inline"> </span>
+        <span style="background:#d4b8f0;border-radius:3px;padding:0 3px;"><strong>Controlling Idea:</strong> "It inspired me to design a filter without the use of membranes, to decrease the costs and maintenance needs associated with water filtration," says the now 18-year-old student.</span>
+      </p>
+      <div style="display:flex;gap:.4em;flex-wrap:wrap;margin-top:.1em;">
+        <span style="font-family:'Francois One',sans-serif;font-size:.68em;background:var(--yellow);color:var(--navy);padding:.15em .5em;border-radius:20px;">Hook = Mia's discovery of the problem</span>
+        <span style="font-family:'Francois One',sans-serif;font-size:.68em;background:#ffd0c0;color:var(--navy);padding:.15em .5em;border-radius:20px;">Bridge = her decision to act</span>
+        <span style="font-family:'Francois One',sans-serif;font-size:.68em;background:#d4b8f0;color:var(--navy);padding:.15em .5em;border-radius:20px;">Controlling Idea = her invention</span>
+      </div>
+      <div class="hl navy" style="font-size:.83em;"><strong>Notice:</strong> The controlling idea is delivered in Heller's own words -- not a summary statement by the writer. This is a sophisticated move: letting the subject articulate the focus of the piece makes the controlling idea feel earned rather than imposed.</div>
+    </div>
+  </div>
+  <div class="slide-footer">
+    <button class="btn btn-secondary" onclick="goTo(9)">&#8592; Back</button>
+    <span class="progress">Slide 11 of 22</span>
+    <button class="btn btn-primary" onclick="goTo(11)">Next &#8594;</button>
+  </div>
+</div>
+
+<!-- SLIDE 11: CHECK-IN 2 MC -->
+<div class="slide" id="slide-11">
+  <div class="slide-header"><span class="pill yellow">Check-In #2 -- Multiple Choice</span></div>
+  <div class="slide-body">
+    <h2>Identify the Controlling Idea</h2>
+    <div class="excerpt-box" style="font-style:normal;margin-bottom:.35em;">
+      <p style="font-size:.84em;line-height:1.75;">The sounds of a basketball game don't just include the smack of a bouncing ball, players' shouts and the cheers of a crowd. They also feature lots of squeaking sneakers. Shoes make these sharp sounds as players abruptly stop or turn. <strong>Now, physicists understand why.</strong></p>
+    </div>
+    <p style="font-size:.87em;"><strong>The bolded sentence is the controlling idea of the sneakers article's introduction. What makes it effective in this position?</strong></p>
+    <div class="mc-list" id="mc1-opts">
+      <div class="mc-opt" onclick="selectMC('mc1',this,'wrong')"><div class="mc-bubble">A</div>It is effective because it is a complete thesis statement that fully explains the article's central finding about stick-slip motion and the role of ridges in the shoe's sole.</div>
+      <div class="mc-opt" onclick="selectMC('mc1',this,'correct')"><div class="mc-bubble">B</div>It is effective because it is brief and creates a question in the reader's mind -- they now want to know what the physicists found -- without giving the answer away.</div>
+      <div class="mc-opt" onclick="selectMC('mc1',this,'wrong')"><div class="mc-bubble">C</div>It is effective because it directly addresses the reader and uses second person to make the discovery feel personally relevant to whoever is reading the article.</div>
+      <div class="mc-opt" onclick="selectMC('mc1',this,'wrong')"><div class="mc-bubble">D</div>It is effective because it provides the full attribution for the research team, which tells the reader exactly who conducted the study before the article's body begins.</div>
+    </div>
+  </div>
+  <div class="slide-footer">
+    <button class="btn btn-secondary" onclick="goTo(10)">&#8592; Back</button>
+    <span class="progress">Slide 12 of 22</span>
+    <button class="btn btn-primary" id="mc1-next" onclick="goTo(12)" disabled>Next &#8594;</button>
+  </div>
+</div>
+
+<!-- SLIDE 12: THE PIVOT SENTENCE -->
+<div class="slide" id="slide-12">
+  <div class="slide-header"><span class="pill coral">The Pivot</span></div>
+  <div class="slide-body">
+    <h2>The Pivot: The Most Important Sentence in an Introduction</h2>
+    <p style="font-size:.86em;">The pivot is the sentence (or short passage) that transitions from the hook to the topic -- from the specific moment to the broader significance. It is the hinge of the introduction. If it is missing or clumsy, the introduction feels disconnected.</p>
+    <div class="two-col" style="flex:1;align-items:stretch;">
+      <div style="display:flex;flex-direction:column;gap:.38em;">
+        <div class="hl" style="font-size:.83em;"><strong>What the pivot does:</strong> It answers the implicit question "So what?" after the hook. It connects what the reader just experienced to what the article will explore. In the Heller article, the pivot is her decision to find a better solution -- it takes her discovery of the problem and converts it into her response.</div>
+        <div class="hl yellow" style="font-size:.83em;"><strong>Types of pivots:</strong><br>
+        <em>Widening pivot:</em> from one person to many -- "Her situation was not unusual."<br>
+        <em>Narrowing pivot:</em> from broad topic to specific focus -- "Now, physicists understand why."<br>
+        <em>Question pivot:</em> turns the hook into the article's driving question -- "But could any of this stuff actually rot your brain?"<br>
+        <em>Action pivot:</em> shows what the subject does in response to the situation -- "Heller set out to find a better solution."</div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:.38em;">
+        <div class="hl coral" style="font-size:.83em;"><strong>The pivot must be earned.</strong> The reader should feel the pivot growing naturally out of what came before. A pivot that appears from nowhere -- "Scientists have been studying this for years" after a personal anecdote -- breaks the connection the hook built. The pivot answers the specific terms of the hook, not a different topic.</div>
+        <div class="hl navy" style="font-size:.83em;"><strong>Common pivot errors:</strong> Summarizing the entire article before it begins. Stating the obvious ("This is an important topic"). Making a promise the article cannot keep. Using a pivot that contradicts the emotional tone of the hook -- for example, following an emotional anecdote with a cold list of statistics without any bridging language.</div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-footer">
+    <button class="btn btn-secondary" onclick="goTo(11)">&#8592; Back</button>
+    <span class="progress">Slide 13 of 22</span>
+    <button class="btn btn-primary" onclick="goTo(13)">Next &#8594;</button>
+  </div>
+</div>
+
+<!-- SLIDE 13: CHECK-IN 3 -- FLIP CARDS PIVOTS -->
+<div class="slide" id="slide-13">
+  <div class="slide-header"><span class="pill yellow">Check-In #3 -- Flip Cards</span></div>
+  <div class="slide-body" style="gap:.35em;">
+    <h2>What Kind of Pivot Is This? Tap to Check.</h2>
+    <p style="font-size:.83em;">Each card shows a pivot sentence from one of the unit articles. Flip to see the pivot type and why it works.</p>
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:.45em;flex:1;">
+      <div class="flip-card" onclick="this.classList.toggle('flipped')">
+        <div class="flip-inner">
+          <div class="flip-front" style="font-size:.73em;">Fox article: "Only about 50 Cascade red foxes have been identified, all of them on or around Mount Rainier or nearby Mount Adams."</div>
+          <div class="flip-back"><strong>Widening Pivot.</strong><span style="font-size:.76em;">The hook is Stuart's personal encounter. This sentence zooms out to the species level, converting her individual story into a window onto a population in crisis. It earns the article's right to discuss conservation.</span></div>
+        </div>
+      </div>
+      <div class="flip-card" onclick="this.classList.toggle('flipped')">
+        <div class="flip-inner">
+          <div class="flip-front" style="font-size:.73em;">Brain Rot article: "Could any of this stuff actually rot your brain? Yes -- but it's complicated."</div>
+          <div class="flip-back"><strong>Question Pivot.</strong><span style="font-size:.76em;">The question converts the playful opening (brain rot characters) into a serious inquiry. The partial answer "it's complicated" signals the article will not be simple or one-sided -- which is itself a form of transparency about the article's purpose.</span></div>
+        </div>
+      </div>
+      <div class="flip-card" onclick="this.classList.toggle('flipped')">
+        <div class="flip-inner">
+          <div class="flip-front" style="font-size:.73em;">AAM article: "However, it is not as simple as developing these technologies and releasing them into the world."</div>
+          <div class="flip-back"><strong>Problem Pivot.</strong><span style="font-size:.76em;">The opening establishes the exciting potential of AAM. This sentence introduces the barrier -- the gap between possibility and reality that the article will explore. It converts a broad opportunity into a specific research challenge.</span></div>
+        </div>
+      </div>
+      <div class="flip-card" onclick="this.classList.toggle('flipped')">
+        <div class="flip-inner">
+          <div class="flip-front" style="font-size:.73em;">Microplastics article: "Seeing her mother replace the water filter membranes time and again, Heller set out to find a better solution."</div>
+          <div class="flip-back"><strong>Action Pivot.</strong><span style="font-size:.76em;">The hook established the problem. This sentence converts Mia from a witness to an inventor -- it is the moment the article becomes about what she does, not just what she observed. The controlling idea follows directly from this action.</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="hl" style="font-size:.83em;">The pivot type should match the strategy of the hook. An emotional anecdote needs a widening or action pivot. A question hook often uses a question pivot. A scene lead often uses a narrowing pivot that names the specific topic within the scene.</div>
+  </div>
+  <div class="slide-footer">
+    <button class="btn btn-secondary" onclick="goTo(12)">&#8592; Back</button>
+    <span class="progress">Slide 14 of 22</span>
+    <button class="btn btn-primary" onclick="goTo(14)">Next &#8594;</button>
+  </div>
+</div>
+
+<!-- SLIDE 14: CHECK-IN 4 MC -->
+<div class="slide" id="slide-14">
+  <div class="slide-header"><span class="pill yellow">Check-In #4 -- Multiple Choice</span></div>
+  <div class="slide-body">
+    <h2>What Is Missing From This Introduction?</h2>
+    <div class="excerpt-box" style="font-style:normal;margin-bottom:.35em;">
+      <p style="font-size:.84em;line-height:1.75;">Pokemon is a video game franchise that has sold over 400 million units worldwide. The franchise also includes trading cards, anime, films, and merchandise. It was created by Satoshi Tajiri in Japan. It was released for the Game Boy in 1996 and is still popular today. This article will discuss the history and success of Pokemon.</p>
+    </div>
+    <p style="font-size:.87em;"><strong>This introduction covers the basic facts. What does it most clearly lack compared to the Wakeman article's actual opening?</strong></p>
+    <div class="mc-list" id="mc2-opts">
+      <div class="mc-opt" onclick="selectMC('mc2',this,'wrong')"><div class="mc-bubble">A</div>It lacks sufficient statistics -- the introduction needs at least three specific numbers to establish the scope of the franchise before the reader can understand why it is significant.</div>
+      <div class="mc-opt" onclick="selectMC('mc2',this,'wrong')"><div class="mc-bubble">B</div>It lacks a Works Cited entry -- any introduction that mentions a named individual requires a parenthetical citation before the article body can begin.</div>
+      <div class="mc-opt" onclick="selectMC('mc2',this,'correct')"><div class="mc-bubble">C</div>It lacks a hook -- it opens with a general fact rather than a surprising, specific, or emotionally engaging detail that earns the reader's attention before presenting information.</div>
+      <div class="mc-opt" onclick="selectMC('mc2',this,'wrong')"><div class="mc-bubble">D</div>It lacks a controlling idea -- the final sentence announces what the article will discuss, but an introduction in informative writing should never tell the reader what is coming.</div>
+    </div>
+  </div>
+  <div class="slide-footer">
+    <button class="btn btn-secondary" onclick="goTo(13)">&#8592; Back</button>
+    <span class="progress">Slide 15 of 22</span>
+    <button class="btn btn-primary" id="mc2-next" onclick="goTo(15)" disabled>Next &#8594;</button>
+  </div>
+</div>
+
+<!-- SLIDE 15: WHAT TO AVOID -->
+<div class="slide" id="slide-15">
+  <div class="slide-header"><span class="pill coral">What to Avoid</span></div>
+  <div class="slide-body">
+    <h2>Common Introduction Mistakes</h2>
+    <p style="font-size:.85em;">These are the patterns that weaken introductions most often -- and how to recognize and fix them.</p>
+    <div class="two-col" style="flex:1;align-items:stretch;">
+      <div style="display:flex;flex-direction:column;gap:.38em;">
+        <div class="hl coral" style="font-size:.82em;"><strong>"Since the beginning of time..." / "Throughout history..."</strong> Opening with a sweeping statement about all of human history signals the writer did not know how to begin and reached for the most generic possible sentence. It delays the real opening. Cut it entirely.</div>
+        <div class="hl coral" style="font-size:.82em;"><strong>The dictionary definition opening.</strong> "According to Merriam-Webster, the definition of [topic] is..." This is a placeholder, not a hook. Readers know how dictionaries work. Starting with a definition signals the writer had nothing more interesting to say. Reserve definitions for the body if they are genuinely needed.</div>
+        <div class="hl coral" style="font-size:.82em;"><strong>Announcing what the essay will do.</strong> "In this essay, I will discuss..." or "This article will explain..." These meta-statements break the fourth wall. In professional informative writing, the introduction shows what the piece will do -- it does not tell the reader about itself.</div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:.38em;">
+        <div class="hl yellow" style="font-size:.82em;"><strong>The vague importance claim.</strong> "This is a very important topic that affects everyone." This asks the reader to care before the writer has given them a reason to. Importance must be demonstrated through specific detail, not asserted through general statements.</div>
+        <div class="hl yellow" style="font-size:.82em;"><strong>The disconnected hook.</strong> An opening story or scene that has nothing to do with the article's actual focus. If the hook does not connect to the pivot and controlling idea, it is decorative rather than functional. Every element of the introduction should earn its place by contributing to the reader's understanding of what they are about to read.</div>
+        <div class="hl" style="font-size:.82em;"><strong>The summary introduction.</strong> An opening that covers everything the article will discuss, leaving no reason to keep reading. The introduction is not a table of contents. It opens a door -- it does not walk the reader through every room before they have entered.</div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-footer">
+    <button class="btn btn-secondary" onclick="goTo(14)">&#8592; Back</button>
+    <span class="progress">Slide 16 of 22</span>
+    <button class="btn btn-primary" onclick="goTo(16)">Next &#8594;</button>
+  </div>
+</div>
+
+<!-- SLIDE 16: CHECK-IN 5 MC -->
+<div class="slide" id="slide-16">
+  <div class="slide-header"><span class="pill yellow">Check-In #5 -- Multiple Choice</span></div>
+  <div class="slide-body">
+    <h2>Diagnose the Weak Introduction</h2>
+    <div class="excerpt-box" style="font-style:normal;margin-bottom:.35em;">
+      <p style="font-size:.84em;line-height:1.75;">Since the beginning of time, humans have always been fascinated by animals. According to the dictionary, the Cascade red fox is a subspecies of the red fox. There are many threats that endangered animals face, such as climate change, habitat loss, and human activity. In this article, I will discuss how a photographer named Gretchen Stuart has been documenting the Cascade red fox at Mount Rainier.</p>
+    </div>
+    <p style="font-size:.87em;"><strong>How many of the "what to avoid" patterns appear in this introduction?</strong></p>
+    <div class="mc-list" id="mc3-opts">
+      <div class="mc-opt" onclick="selectMC('mc3',this,'wrong')"><div class="mc-bubble">A</div>One -- the only problem is the final sentence, which announces what the article will discuss instead of demonstrating it through the introduction itself.</div>
+      <div class="mc-opt" onclick="selectMC('mc3',this,'wrong')"><div class="mc-bubble">B</div>Two -- the "since the beginning of time" opener and the dictionary definition are the two main problems; the rest of the introduction is acceptable for informative writing.</div>
+      <div class="mc-opt" onclick="selectMC('mc3',this,'correct')"><div class="mc-bubble">C</div>Four -- "since the beginning of time," the dictionary definition, the vague importance claim ("many threats"), and the meta-announcement ("In this article, I will discuss") are all present.</div>
+      <div class="mc-opt" onclick="selectMC('mc3',this,'wrong')"><div class="mc-bubble">D</div>None -- while the introduction is basic, each sentence provides factual context that adequately prepares the reader for an article about Cascade red fox conservation efforts.</div>
+    </div>
+  </div>
+  <div class="slide-footer">
+    <button class="btn btn-secondary" onclick="goTo(15)">&#8592; Back</button>
+    <span class="progress">Slide 17 of 22</span>
+    <button class="btn btn-primary" id="mc3-next" onclick="goTo(17)" disabled>Next &#8594;</button>
+  </div>
+</div>
+
+<!-- SLIDE 17: CHOOSING THE RIGHT STRATEGY -->
+<div class="slide" id="slide-17">
+  <div class="slide-header"><span class="pill teal">Choosing a Strategy</span></div>
+  <div class="slide-body">
+    <h2>How Do You Choose Which Strategy to Use?</h2>
+    <p style="font-size:.85em;">There is no single correct strategy. The choice depends on the topic, the audience, the purpose, and what material the writer has to work with. Here is how to think through the decision.</p>
+    <div class="two-col" style="flex:1;align-items:stretch;">
+      <div style="display:flex;flex-direction:column;gap:.38em;">
+        <div class="hl" style="font-size:.82em;"><strong>Does your topic have a compelling human story?</strong> If you have found a specific person whose experience represents the broader issue, an anecdote lead or narrative lead will be more engaging than a summary of the topic. The Heller article could have opened with statistics about microplastics -- but opening with Mia makes the reader feel the problem before they learn its scale.</div>
+        <div class="hl yellow" style="font-size:.82em;"><strong>Is the topic familiar to the reader?</strong> If the reader already knows something about the topic (Pokemon, brain rot, sneaker squeaks), a historical, scene, or direct address lead can reframe what they think they know. If the topic is entirely unfamiliar, a stakes or anecdote lead that establishes the relevance first may serve better.</div>
+        <div class="hl coral" style="font-size:.82em;"><strong>Is the topic primarily about data or systems?</strong> When the article is about emerging technology, policy, or scientific research -- where no single person's story captures the whole picture -- a stakes lead is often more honest than forcing an anecdote that does not represent the full scope.</div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:.38em;">
+        <div class="hl navy" style="font-size:.82em;"><strong>What do you want the reader to feel first?</strong> Curiosity? Concern? Surprise? Recognition? Each strategy creates a different emotional entry point. The direct address lead invites the reader to recognize themselves. The scene lead invites sensory presence. The historical lead invites surprise. Match the feeling to the topic.</div>
+        <div class="hl" style="font-size:.82em;"><strong>What material do you actually have?</strong> A strategy only works if you have the supporting material to execute it. You cannot write a strong narrative lead if you have no access to a person's voice. You cannot write a strong historical lead if the topic has no surprising origin. The strategy must match the evidence you have gathered.</div>
+        <div class="hl purple" style="font-size:.82em;"><strong>The practical test:</strong> Read your introduction out loud. If you could remove the first sentence without losing anything, your hook is not doing its job. If the introduction could belong to any article on any topic, your controlling idea is not specific enough. Every sentence should be necessary.</div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-footer">
+    <button class="btn btn-secondary" onclick="goTo(16)">&#8592; Back</button>
+    <span class="progress">Slide 18 of 22</span>
+    <button class="btn btn-primary" onclick="goTo(18)">Next &#8594;</button>
+  </div>
+</div>
+
+<!-- SLIDE 18: ANNOTATION SLIDE -->
+<div class="slide" id="slide-18">
+  <div class="slide-header"><span class="pill yellow">Check-In #6 -- Annotation</span></div>
+  <div class="slide-body" style="gap:.32em;">
+    <h2>Annotate the Pokemon Introduction</h2>
+    <p style="font-size:.83em;">Select a label and click each phrase to identify the Hook, Bridge, and Controlling Idea in the Wakeman article's opening.</p>
+    <div style="display:flex;gap:.4em;align-items:center;background:var(--navy);border-radius:8px 8px 0 0;padding:.38em .65em;flex-wrap:wrap;">
+      <span style="color:rgba(255,255,255,.7);font-size:.7em;font-family:'Francois One',sans-serif;margin-right:.3em;">TOOL:</span>
+      <button class="anno-btn active-tool" data-tool="anno-hook" onclick="setAnnoTool2(this,'anno-hook')" style="font-family:'Francois One',sans-serif;font-size:.7em;padding:.25em .6em;border-radius:20px;border:2px solid transparent;cursor:pointer;color:#fff;background:rgba(255,255,255,.15);">&#9632; Hook</button>
+      <button class="anno-btn2" data-tool="anno-bridge" onclick="setAnnoTool2(this,'anno-bridge')" style="font-family:'Francois One',sans-serif;font-size:.7em;padding:.25em .6em;border-radius:20px;border:2px solid transparent;cursor:pointer;color:#fff;background:rgba(255,255,255,.15);">&#9632; Bridge</button>
+      <button class="anno-btn2" data-tool="anno-ci" onclick="setAnnoTool2(this,'anno-ci')" style="font-family:'Francois One',sans-serif;font-size:.7em;padding:.25em .6em;border-radius:20px;border:2px solid transparent;cursor:pointer;color:#fff;background:rgba(255,255,255,.15);">&#9632; Controlling Idea</button>
+      <button style="font-family:'Francois One',sans-serif;font-size:.7em;padding:.25em .6em;border-radius:20px;border:2px solid transparent;cursor:pointer;color:#fff;background:rgba(255,255,255,.15);margin-left:auto;" onclick="clearAnno2()">Clear</button>
+      <button style="font-family:'Francois One',sans-serif;font-size:.7em;padding:.25em .6em;border-radius:20px;border:2px solid transparent;cursor:pointer;color:#fff;background:rgba(255,255,255,.15);" onclick="revealAnno2()">Show Example</button>
+    </div>
+    <div style="background:#fafcff;border:2px solid #c5d5e8;border-top:none;border-radius:0 0 8px 8px;padding:.65em .9em;font-size:.85em;line-height:2.15;color:var(--text);flex:1;">
+      <span class="anno2-word" data-id="p1">"Pokemon" creator Satoshi Tajiri was inspired by bugs.</span>
+      <span class="anno2-word" data-id="p2"> Born in Tokyo in 1965, Tajiri was a keen insect catcher and collector.</span>
+      <span class="anno2-word" data-id="p3"> The game designer thought of the idea of collecting Pokemon -- "pocket monsters" -- in 1990, the year after Nintendo released its Game Boy portable console, which could be linked in pairs via cable.</span>
+      <span class="anno2-word" data-id="p4"> "When he saw the link cable between Game Boys for the first time, he pictured bugs crawling across it, from one Game Boy to the next," says David E. Dunning, a curator at the Smithsonian's National Museum of American History.</span>
+      <span class="anno2-word" data-id="p5"> Tajiri wanted to create a game that could be a social experience, Dunning adds.</span>
+      <span class="anno2-word" data-id="p6"> He took the idea to Nintendo, and after six years of development, the franchise's first games, "Pokemon Red" and "Pokemon Green," were released for the Game Boy on February 27, 1996, in Japan.</span>
+      <span class="anno2-word" data-id="p7"> When "Pokemon" launched, the Game Boy was already regarded as "aging hardware," Dunning says.</span>
+      <span class="anno2-word" data-id="p8"> "Nintendo saw it as a chance to get a little bit more life out of this older device. But they didn't have high hopes. It was definitely an underdog release in Japan."</span>
+      <span class="anno2-word" data-id="p9"> Word of mouth on Japanese playgrounds helped "Pokemon" surge in popularity.</span>
+    </div>
+  </div>
+  <div class="slide-footer">
+    <button class="btn btn-secondary" onclick="goTo(17)">&#8592; Back</button>
+    <span class="progress">Slide 19 of 22</span>
+    <button class="btn btn-primary" onclick="goTo(19)">Next &#8594;</button>
+  </div>
+</div>
+
+<!-- SLIDE 19: CHECK-IN 7 FINAL MC -->
+<div class="slide" id="slide-19">
+  <div class="slide-header"><span class="pill yellow">Check-In #7 -- Multiple Choice</span></div>
+  <div class="slide-body">
+    <h2>Choose the Stronger Introduction</h2>
+    <p style="font-size:.85em;">A student is writing an informative article about the science of sneaker squeaks. Read both possible opening paragraphs and identify which is stronger -- and why.</p>
+    <div class="two-col" style="gap:.45em;margin-bottom:.35em;">
+      <div style="background:#fff1ee;border-left:4px solid var(--coral);border-radius:0 8px 8px 0;padding:.5em .7em;font-size:.82em;line-height:1.65;"><strong style="color:var(--coral);">Version A:</strong> Sneaker squeaks are a well-known phenomenon in basketball. Scientists have recently studied why they happen. The sounds are caused by a physics concept. This article will explain the science behind sneaker squeaks and what researchers found in their study.</div>
+      <div style="background:#e6f7f6;border-left:4px solid var(--teal);border-radius:0 8px 8px 0;padding:.5em .7em;font-size:.82em;line-height:1.65;"><strong style="color:var(--teal);">Version B:</strong> Every basketball player has heard it: the sharp squeak that cuts through the crowd noise every time a sneaker stops cold on the court. For decades, the sound was just part of the game. Now, an applied physicist at Harvard University has used high-speed cameras to discover exactly what is happening inside the sole of a shoe -- and the answer is stranger than you might expect.</div>
+    </div>
+    <p style="font-size:.86em;"><strong>Which answer best explains why Version B is stronger?</strong></p>
+    <div class="mc-list" id="mc4-opts" style="gap:.3em;">
+      <div class="mc-opt" style="font-size:.84em;" onclick="selectMC('mc4',this,'wrong')"><div class="mc-bubble">A</div>Version B is stronger because it is longer and provides more information about the study, which gives the reader a more complete picture before the article's body begins.</div>
+      <div class="mc-opt" style="font-size:.84em;" onclick="selectMC('mc4',this,'correct')"><div class="mc-bubble">B</div>Version B is stronger because it has a specific hook (the familiar sound), a pivot that introduces the discovery ("Now, an applied physicist..."), and a controlling idea that creates anticipation ("the answer is stranger than you might expect") -- without telling the reader what the answer is.</div>
+      <div class="mc-opt" style="font-size:.84em;" onclick="selectMC('mc4',this,'wrong')"><div class="mc-bubble">C</div>Version A is actually stronger because it is more concise, names the topic immediately, and avoids the unnecessary second-person address in Version B that makes the opening sound informal.</div>
+      <div class="mc-opt" style="font-size:.84em;" onclick="selectMC('mc4',this,'wrong')"><div class="mc-bubble">D</div>Both versions are equally acceptable because both identify the topic, both reference scientific research, and both serve the basic function of an informative article's introduction.</div>
+    </div>
+  </div>
+  <div class="slide-footer">
+    <button class="btn btn-secondary" onclick="goTo(18)">&#8592; Back</button>
+    <span class="progress">Slide 20 of 22</span>
+    <button class="btn btn-primary" id="mc4-next" onclick="goTo(20)" disabled>Next &#8594;</button>
+  </div>
+</div>
+
+<!-- SLIDE 20: QUICK REFERENCE -->
+<div class="slide" id="slide-20">
+  <div class="slide-header"><span class="pill">Quick Reference</span></div>
+  <div class="slide-body" style="gap:.35em;">
+    <h2>Six Strategies at a Glance</h2>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:.4em;flex:1;align-items:stretch;">
+      <div class="strategy-card" style="background:var(--ice);border-top:4px solid var(--navy);">
+        <div style="font-family:'Francois One',sans-serif;font-size:.82em;color:var(--navy);">1. Anecdote Lead</div>
+        <p style="font-size:.76em;line-height:1.5;">Opens with one real person's specific experience. Best when a human story represents a larger pattern.</p>
+        <p style="font-size:.72em;color:#8aa0b8;font-style:italic;">Mia Heller and her town's water quality.</p>
+      </div>
+      <div class="strategy-card" style="background:#fffae8;border-top:4px solid var(--yellow);">
+        <div style="font-family:'Francois One',sans-serif;font-size:.82em;color:#b8960a;">2. Scene Lead</div>
+        <p style="font-size:.76em;line-height:1.5;">Opens with sensory detail -- sound, sight, or action. Best when the reader can be dropped into an experience they recognize.</p>
+        <p style="font-size:.72em;color:#8aa0b8;font-style:italic;">The sounds of a basketball game.</p>
+      </div>
+      <div class="strategy-card" style="background:#fff1ee;border-top:4px solid var(--coral);">
+        <div style="font-family:'Francois One',sans-serif;font-size:.82em;color:var(--coral);">3. Direct Address Lead</div>
+        <p style="font-size:.76em;line-height:1.5;">Speaks to the reader directly, often through a question. Best when the reader has a personal stake in the topic.</p>
+        <p style="font-size:.72em;color:#8aa0b8;font-style:italic;">"Who's your favorite brain rot?"</p>
+      </div>
+      <div class="strategy-card" style="background:#e6f7f6;border-top:4px solid var(--teal);">
+        <div style="font-family:'Francois One',sans-serif;font-size:.82em;color:var(--navy);">4. Narrative Lead</div>
+        <p style="font-size:.76em;line-height:1.5;">Opens like a story with a character, a moment, and emotion. Best when a person's discovery or transformation is central.</p>
+        <p style="font-size:.72em;color:#8aa0b8;font-style:italic;">"You never forget your first glimpse of a Cascade red fox."</p>
+      </div>
+      <div class="strategy-card" style="background:#f5f0ff;border-top:4px solid var(--purple);">
+        <div style="font-family:'Francois One',sans-serif;font-size:.82em;color:var(--purple);">5. Historical Lead</div>
+        <p style="font-size:.76em;line-height:1.5;">Opens at the origin of something familiar. Best when the roots of a topic are genuinely surprising.</p>
+        <p style="font-size:.72em;color:#8aa0b8;font-style:italic;">Tajiri catching bugs in Tokyo in 1965.</p>
+      </div>
+      <div class="strategy-card" style="background:#eaf0f7;border-top:4px solid var(--navy);">
+        <div style="font-family:'Francois One',sans-serif;font-size:.82em;color:var(--navy);">6. Stakes Lead</div>
+        <p style="font-size:.76em;line-height:1.5;">Opens by naming what is at risk or what is changing. Best for STEM, policy, or technology topics without a single human story.</p>
+        <p style="font-size:.72em;color:#8aa0b8;font-style:italic;">AAM could revolutionise how we transport people.</p>
+      </div>
+    </div>
+    <div class="hl navy" style="font-size:.83em;margin-top:.1em;">All six strategies require a hook, a bridge, and a controlling idea. The strategy names the opening move -- the three-part structure is always present.</div>
+  </div>
+  <div class="slide-footer">
+    <button class="btn btn-secondary" onclick="goTo(19)">&#8592; Back</button>
+    <span class="progress">Slide 21 of 22</span>
+    <button class="btn btn-primary" onclick="goTo(21)">Next &#8594;</button>
+  </div>
+</div>
+
+<!-- SLIDE 21: SUMMARY -->
+<div class="slide" id="slide-21">
+  <div class="slide-header"><span class="pill teal">Activity Complete!</span></div>
+  <div class="slide-body">
+    <h2>What You Have Learned</h2>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:.45em;margin-top:.1em;">
+      <div style="background:var(--ice);border-radius:10px;padding:.6em .7em;text-align:center;border-top:4px solid var(--yellow);">
+        <div style="font-size:1.1em;margin-bottom:.2em;">&#127922;</div>
+        <h3 style="font-size:.81em;">Three Jobs of an Intro</h3>
+        <p style="font-size:.74em;line-height:1.5;margin-top:.2em;">Every introduction must hook the reader, orient them to the topic, and establish a controlling idea. Missing any one weakens the whole.</p>
+      </div>
+      <div style="background:#fffae8;border-radius:10px;padding:.6em .7em;text-align:center;border-top:4px solid var(--coral);">
+        <div style="font-size:1.1em;margin-bottom:.2em;">&#128218;</div>
+        <h3 style="font-size:.81em;">Six Strategies</h3>
+        <p style="font-size:.74em;line-height:1.5;margin-top:.2em;">Anecdote, Scene, Direct Address, Narrative, Historical, and Stakes. Choose based on topic, audience, and what material you have -- not habit.</p>
+      </div>
+      <div style="background:#e6f7f6;border-radius:10px;padding:.6em .7em;text-align:center;border-top:4px solid var(--teal);">
+        <div style="font-size:1.1em;margin-bottom:.2em;">&#128279;</div>
+        <h3 style="font-size:.81em;">The Pivot</h3>
+        <p style="font-size:.74em;line-height:1.5;margin-top:.2em;">The sentence connecting the hook to the topic. Must be earned by what comes before it. The four types: widening, narrowing, question, and action.</p>
+      </div>
+    </div>
+    <div class="hl yellow" style="font-size:.84em;margin-top:.35em;"><strong>The big idea:</strong> The introduction does not summarize what the reader is about to read -- it earns the reader's commitment to read it. A strong hook creates a question or an investment; the bridge connects it to the topic; and the controlling idea gives the reader something to anticipate. Together, they make a reader want to find out what happens next.</div>
+    <div style="display:flex;align-items:center;gap:.6em;margin-top:.35em;">
+      <button class="btn btn-primary" onclick="goTo(0)">&#8617; Start Over</button>
+      <div style="background:var(--coral);color:#fff;padding:.4em 1.1em;border-radius:50px;font-family:'Francois One',sans-serif;font-size:.85em;">Excellent work!</div>
+    </div>
+  </div>
+  <div class="slide-footer">
+    <button class="btn btn-secondary" onclick="goTo(20)">&#8592; Back</button>
+    <span class="progress">Slide 22 of 22</span>
+    <span></span>
+  </div>
+</div>
+
+</div>
+
+<script>
+function resize(){
+  const w=window.innerWidth,h=window.innerHeight;
+  const s=document.getElementById('stage');
+  let sw=w,sh=w/(16/9);
+  if(sh>h){sh=h;sw=h*(16/9);}
+  s.style.width=sw+'px';s.style.height=sh+'px';
+  s.style.fontSize=(sw/960)+'rem';
+}
+resize();window.addEventListener('resize',resize);
+
+let cur=0;
+function goTo(n){
+  document.getElementById('slide-'+cur).classList.remove('active');
+  cur=n;
+  document.getElementById('slide-'+n).classList.add('active');
+}
+
+function showModal(icon,title,msg,ok){
+  document.getElementById('modal-icon').textContent=icon;
+  document.getElementById('modal-title').textContent=title;
+  document.getElementById('modal-msg').textContent=msg;
+  document.getElementById('modal').classList.add('show');
+  if(ok)confetti();
+}
+function closeModal(){document.getElementById('modal').classList.remove('show');}
+
+const mcFeedback={
+  mc1:{
+    correct:'Correct! "Now, physicists understand why" works precisely because it does not give the answer. It is a four-word controlling idea that converts the familiar scene (squeaking sneakers) into a mystery the reader wants solved. The best controlling ideas in short informative pieces create anticipation rather than summarize the finding.',
+    wrong:'Look at what the sentence does to the reader. Does it explain the physics? Does it use second person? Does it name the researchers? None of those things -- it does something much simpler. Ask: after reading this sentence, what does the reader want to know? That desire is the job of the controlling idea.'
+  },
+  mc2:{
+    correct:'Correct! The rewritten introduction has a controlling idea ("This article will discuss...") and some factual context -- but it opens with a general fact that gives the reader no reason to lean in. Compare it to Wakeman\'s actual opening: "Satoshi Tajiri was inspired by bugs." That single sentence is surprising for anyone who knows Pokemon. The rewrite has no equivalent moment of surprise.',
+    wrong:'Read the rewritten introduction again. Does it have a controlling idea? Does it name the topic? Now ask: does it have anything that makes the reader feel curious, surprised, or emotionally engaged before the information begins? That missing element is the hook -- and without it, the reader has no reason to read on except obligation.'
+  },
+  mc3:{
+    correct:'Correct! Four patterns from the "what to avoid" list appear: (1) "Since the beginning of time" -- a sweeping historical placeholder; (2) the dictionary definition opening; (3) "Many threats... such as climate change, habitat loss" -- a vague importance claim that asserts significance without demonstrating it; and (4) "In this article, I will discuss..." -- the meta-announcement. This introduction could be rewritten in one sentence: "For wildlife photographer Gretchen Stuart, a chance encounter on a Mount Rainier snowbank launched five years of obsessive effort to document one of the most endangered animals in North America."',
+    wrong:'Go through the "what to avoid" list one by one and check each against the introduction. "Since the beginning of time" -- check. Dictionary definition -- check. "Many threats that endangered animals face" -- is that a vague importance claim? "In this article, I will discuss" -- check. Count carefully.'
+  },
+  mc4:{
+    correct:'Correct! Version B succeeds because all three introduction parts are present and functional. The hook ("every basketball player has heard it") is sensory and specific. The bridge ("for decades, the sound was just part of the game") establishes what was not known. The controlling idea creates anticipation ("the answer is stranger than you might expect") without giving the answer away. Version A has a topic but no hook, and its controlling idea tells the reader what will happen rather than making them want to find out.',
+    wrong:'Compare the two versions against the three-part structure. Hook -- which version earns the reader\'s attention before naming the topic? Bridge -- which version connects the opening to the focus? Controlling idea -- which version makes the reader want to keep reading rather than summarizing what the article contains? Length is not the factor.'
+  }
+};
+
+function selectMC(id,el,result){
+  const opts=document.querySelectorAll('#'+id+'-opts .mc-opt');
+  opts.forEach(o=>{o.classList.remove('correct','incorrect');o.style.pointerEvents='none';});
+  const ok=result==='correct';
+  el.classList.add(ok?'correct':'incorrect');
+  if(ok){
+    showModal('\ud83c\udf89','Correct!',mcFeedback[id].correct,true);
+    const nb=document.getElementById(id+'-next');
+    if(nb)nb.disabled=false;
+  }else{
+    showModal('\ud83d\udd01','Not Quite!',mcFeedback[id].wrong,false);
+    opts.forEach(o=>{o.style.pointerEvents='';});
+    el.style.pointerEvents='none';
+  }
+}
+
+let matchSel={left:null,right:null};
+let matchCount=0;
+function matchClick(side,pair){
+  const el=document.getElementById((side==='left'?'lm':'rm')+pair.slice(1));
+  if(el.classList.contains('matched'))return;
+  const prev=matchSel[side];
+  if(prev){document.getElementById((side==='left'?'lm':'rm')+prev.slice(1)).classList.remove('selected');}
+  if(matchSel[side]===pair){matchSel[side]=null;return;}
+  el.classList.add('selected');
+  matchSel[side]=pair;
+  if(matchSel.left&&matchSel.right){
+    if(matchSel.left===matchSel.right){
+      const le=document.getElementById('lm'+matchSel.left.slice(1));
+      const re=document.getElementById('rm'+matchSel.right.slice(1));
+      le.classList.remove('selected');re.classList.remove('selected');
+      le.classList.add('matched');re.classList.add('matched');
+      matchSel={left:null,right:null};
+      matchCount++;
+      if(matchCount===6){
+        document.getElementById('match-next').disabled=false;
+        showModal('\ud83c\udf89','All Matched!','You correctly identified all six opening strategies from the unit articles. Each strategy earns the reader\'s attention through a different entry point -- sensory, personal, historical, emotional, rhetorical, or stakes-based.',true);
+      }
+    }else{
+      const le=document.getElementById('lm'+matchSel.left.slice(1));
+      const re=document.getElementById('rm'+matchSel.right.slice(1));
+      le.classList.add('wrong');re.classList.add('wrong');
+      setTimeout(()=>{le.classList.remove('wrong','selected');re.classList.remove('wrong','selected');matchSel={left:null,right:null};},500);
+    }
+  }
+}
+
+let annoTool2='anno-hook';
+function setAnnoTool2(btn,tool){
+  document.querySelectorAll('.anno-btn,.anno-btn2').forEach(b=>{b.style.background='rgba(255,255,255,.15)';b.style.borderColor='transparent';});
+  btn.style.background='rgba(255,255,255,.3)';btn.style.borderColor='var(--yellow)';
+  annoTool2=tool;
+}
+const annoColors={'anno-hook':['#ffe58a','var(--navy)'],'anno-bridge':['#ffd0c0','var(--navy)'],'anno-ci':['#d4b8f0','var(--navy)']};
+document.querySelectorAll('.anno2-word').forEach(span=>{
+  span.style.cursor='pointer';
+  span.style.borderRadius='3px';
+  span.style.padding='0 2px';
+  span.addEventListener('click',function(){
+    if(this.dataset.active===annoTool2){
+      this.style.background='';this.style.color='';this.dataset.active='';
+    }else{
+      const c=annoColors[annoTool2];
+      this.style.background=c[0];this.style.color=c[1];
+      this.dataset.active=annoTool2;
+    }
+  });
+});
+function clearAnno2(){
+  document.querySelectorAll('.anno2-word').forEach(s=>{s.style.background='';s.style.color='';s.dataset.active='';});
+}
+const annoKey2={
+  p1:'anno-hook',p2:'anno-hook',p3:'anno-hook',p4:'anno-hook',
+  p5:'anno-bridge',p6:'anno-bridge',
+  p7:'anno-ci',p8:'anno-ci',p9:'anno-ci'
+};
+function revealAnno2(){
+  document.querySelectorAll('.anno2-word').forEach(s=>{
+    const key=annoKey2[s.dataset.id];
+    if(key){const c=annoColors[key];s.style.background=c[0];s.style.color=c[1];}
+  });
+  showModal('\ud83d\udca1','Example Annotation','Phrases 1-4 are the Hook: Tajiri\'s childhood bug-collecting and the origin story of the cable-as-bugs insight. Phrases 5-6 are the Bridge: Tajiri\'s intention (social experience) and the six-year development process. Phrases 7-9 are the Controlling Idea: the Game Boy was "aging hardware," Nintendo had low hopes -- which sets up the article\'s central story of an unlikely cultural phenomenon.',false);
+}
+
+function confetti(){
+  const wrap=document.getElementById('confetti-wrap');
+  wrap.innerHTML='';
+  const cols=['#FFD54C','#F26648','#72CAC3','#0F426B','#ffffff','#E4EDF8'];
+  for(let i=0;i<40;i++){
+    const p=document.createElement('div');
+    p.className='confetti-piece';
+    p.style.left=Math.random()*100+'vw';p.style.top='-12px';
+    p.style.background=cols[Math.floor(Math.random()*cols.length)];
+    p.style.width=p.style.height=(7+Math.random()*8)+'px';
+    p.style.borderRadius=Math.random()>.5?'50%':'2px';
+    p.style.animationDuration=(1.2+Math.random())+'s';
+    p.style.animationDelay=(Math.random()*.8)+'s';
+    wrap.appendChild(p);
+    setTimeout(()=>p.remove(),2400);
+  }
+}
+</script>
+</body>
+</html>
